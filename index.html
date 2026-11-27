@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Valley PU College, Tiptur</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: #f8fafc; color: #334155; line-height: 1.6; }
+        
+        /* Banner & Nav Buttons */
+        .alert-ticker { background: #ef4444; color: white; text-align: center; padding: 12px; font-weight: bold; cursor: pointer; }
+        .navbar { background: #0f172a; position: sticky; top: 0; z-index: 1000; padding: 15px 20px; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .brand h2 { color: white; font-size: 1.2rem; }
+        .brand p { color: #60a5fa; font-size: 0.8rem; text-transform: uppercase; }
+        .nav-link { color: #60a5fa; text-decoration: none; font-weight: bold; cursor: pointer; }
+
+        /* Hero Showcase Layout */
+        .hero { background: linear-gradient(135deg, #0f172a, #1e293b); color: white; padding: 70px 20px; text-align: center; }
+        .hero h1 { font-size: 2.3rem; margin-bottom: 10px; }
+        .hero p { color: #94a3b8; margin-bottom: 25px; }
+        .cta-btn { background: #2563eb; color: white; padding: 12px 30px; border: none; font-weight: bold; border-radius: 6px; cursor: pointer; font-size: 1rem; }
+
+        /* Content Blocks */
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        .card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 25px; }
+        .card h2 { color: #0f172a; margin-bottom: 15px; border-bottom: 2px solid #2563eb; padding-bottom: 5px; }
+        .stream-grid { display: grid; grid-template-columns: 1fr; gap: 15px; margin-top: 15px; }
+        @media(min-width: 768px) { .stream-grid { grid-template-columns: 1fr 1fr; } }
+        .stream-item { background: #f8fafc; padding: 15px; border-left: 4px solid #2563eb; border-radius: 4px; }
+
+        /* POPUP APPLICATION WINDOW */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.6); display: none; justify-content: center; align-items: center; z-index: 2000; padding: 20px; }
+        .modal-window { background: white; width: 100%; max-width: 450px; padding: 25px; border-radius: 8px; position: relative; }
+        .close-modal { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; cursor: pointer; color: #64748b; font-weight: bold; }
+        
+        /* Interactive Input Fields */
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.9rem; }
+        .form-control { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; }
+        .submit-btn { width: 100%; background: #2563eb; color: white; border: none; padding: 12px; font-size: 1rem; font-weight: bold; border-radius: 6px; cursor: pointer; }
+        .success-msg { display: none; background: #dcfce7; color: #166534; padding: 10px; text-align: center; border-radius: 6px; margin-top: 10px; font-weight: bold; }
+
+        /* Browser Data Table Display */
+        .database-section { margin-top: 20px; border-top: 2px dashed #cbd5e1; padding-top: 15px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        th { background: #f1f5f9; }
+        .clear-btn { background: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; margin-top: 10px; }
+
+        /* Motto Footer Architecture */
+        footer { background: #0f172a; color: #94a3b8; padding: 35px 20px; text-align: center; margin-top: 50px; }
+        footer h3 { color: white; margin-bottom: 5px; }
+        footer .motto { color: #f59e0b; font-style: italic; font-size: 1.1rem; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+    <!-- Clickable Header Ticker Banner -->
+    <div class="alert-ticker" onclick="openForm()">
+        🔥 Admissions Open for Academic Year 2026 - 2027! Click to Fill Application 🔥
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="brand">
+                <h2>Global Valley PU College</h2>
+                <p>Tiptur</p>
+            </div>
+            <a onclick="openForm()" class="nav-link">Admission Form</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Shape Your Academic Future With Us</h1>
+        <p>Empowering thinkers and shaping the leaders of tomorrow right here in Tiptur.</p>
+        <button onclick="openForm()">Begin Application Inquiry</button>
+    </header>
+
+    <main class="container">
+        <!-- Overview Content Card -->
+        <section class="card">
+            <h2>Welcome to Global Valley</h2>
+            <p>Global Valley Pre-University College balances pure board education structures along with high-tier competitive training tracks setup for student milestones.</p>
+            
+            <h3 style="margin-top: 20px; color: #0f172a;">Science Programs Offered</h3>
+            <div class="stream-grid">
+                <div class="stream-item">
+                    <h4>Science: PCMB</h4>
+                    <p style="color:#64748b; font-size:0.9rem; margin-top:5px;">Physics, Chemistry, Mathematics, Biology. Core modules integrated for NEET & KCET entry modes.</p>
+                </div>
+                <div class="stream-item">
+                    <h4>Science: PCMC</h4>
+                    <p style="color:#64748b; font-size:0.9rem; margin-top:5px;">Physics, Chemistry, Mathematics, Computer Science. Designed cleanly targeting premium JEE engineering routes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Browser Storage Display Table Card -->
+        <section class="card" id="recordsBox" style="display: none;">
+            <h2>Registered Leads (Saved in Browser Workspace)</h2>
+            <div style="overflow-x: auto;">
+                <table id="leadsTable">
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Mobile Number</th>
+                            <th>Science Combination</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <button class="clear-btn" onclick="clearData()">Clear Local Database</button>
+        </section>
+    </main>
+
+    <!-- POPUP MODAL WINDOW LAYOUT -->
+    <div class="modal-overlay" id="formModal" onclick="closeFormOutside(event)">
+        <div class="modal-window">
+            <span class="close-modal" onclick="closeForm()">&times;</span>
+            <h3 style="margin-bottom:15px; color:#0f172a;">Admission Application Form</h3>
+            
+            <form id="admissionForm">
+                <div class="form-group">
+                    <label>Student Full Name *</label>
+                    <input type="text" id="studentName" class="form-control" placeholder="Enter student name" required>
+                </div>
+                <div class="form-group">
+                    <label>Mobile Number *</label>
+                    <input type="tel" id="studentPhone" class="form-control" placeholder="Enter 10-digit number" required pattern="[0-9]{10}">
+                </div>
+                <div class="form-group">
+                    <label>Science Stream Preference *</label>
+                    <select id="streamPref" class="form-control" required>
+                        <option value="">Select Combination...</option>
+                        <option value="Science: PCMB">Science: PCMB (Biology)</option>
+                        <option value="Science: PCMC">Science: PCMC (Computer Science)</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">Submit Application Details</button>
+            </form>
+            <div id="successMsg" class="success-msg"></div>
+        </div>
+    </div>
+
+    <!-- Motto Footer Layout Base -->
+    <footer>
+        <h3>Global Valley PU College, Tiptur</h3>
+        <p class="motto">"Where Your Dreams Become True"</p>
+        <p style="font-size:0.8rem; color:#64748b;">&copy; 2026 Global Valley PU College. All System Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const modal = document.getElementById('formModal');
+        const form = document.getElementById('admissionForm');
+        const msg = document.getElementById('successMsg');
+
+        document.addEventListener("DOMContentLoaded", renderTable);
+
+        function openForm() { modal.style.display = "flex"; }
+        function closeForm() { modal.style.display = "none"; msg.style.display = "none"; }
+        function closeFormOutside(e) { if(e.target === modal) closeForm(); }
+
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbzFDehEBgTu5UvnoUiGdmd3GfbBiWXztzJFJjGL1vv_e35qBXunUTIzRk0koUCJVYv2/exec';
+        
+form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const formData = new FormData();
+    formData.append('name', document.getElementById('studentName').value);
+    formData.append('phone', document.getElementById('studentPhone').value);
+    formData.append('stream', document.getElementById('streamPref').value);
+
+    msg.style.display = "block";
+    msg.innerHTML = "Submitting application...";
+
+    fetch(scriptURL, { 
+    method: 'POST', 
+    mode: 'no-cors',
+    body: formData 
+})
+    .then(() => {
+        msg.innerHTML = "Success! Application saved to Google Sheets.";
+        form.reset();
+        setTimeout(closeForm, 1800);
+    })
+    .catch(error => {
+        msg.innerHTML = "Error! Could not save application.";
+        console.error('Error!', error.message);
+    });
+})
+        function renderTable() {
+            const data = JSON.parse(localStorage.getItem('gvLeads')) || [];
+            const box = document.getElementById('recordsBox');
+            const tbody = document.querySelector('#leadsTable tbody');
+            if (data.length === 0) {
+                box.style.display = 'none';
+                return;
+            }
+            box.style.display = 'block';
+            tbody.innerHTML = data.map(item => `
+                <tr>
+                    <td>${item.name}</td>
+                    <td>${item.phone}</td>
+                    <td>${item.stream}</td>
+                </tr>
+            `).join('');
+        }
+
+        function clearData() {
+            localStorage.removeItem('gvLeads');
+            renderTable();
+        }
+    </script>
+</body>
+</html>
